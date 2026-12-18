@@ -26,7 +26,7 @@ MANIFEST_PATH = ROOT / "manifest.json"
 PAGE_PATH = ROOT / "index.html"
 MARKER_START = "<!-- DOCS-LIST:START -->"
 MARKER_END = "<!-- DOCS-LIST:END -->"
-ID_RE = re.compile(r"(\d{8})(\d+)(?:\.[^.]+)?$")
+ID_RE = re.compile(r"(\d{8})(\d+)(?:\.[^.]+)*$")
 
 
 def entry_key(name: str) -> tuple:
