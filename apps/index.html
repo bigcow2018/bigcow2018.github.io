@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>应用墙 · 全部 Grok 应用</title>
+    <meta name="description" content="任瑞个人网站的应用墙完整列表。共 65 个已在 Grok 上发布的互动应用，按编号排列，可分页浏览或按名称查找。">
+    <link rel="canonical" href="https://bigcow2018.github.io/apps/">
+    <link rel="icon" href="https://bigcow2018.github.io/assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="https://bigcow2018.github.io/assets/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="https://bigcow2018.github.io/assets/favicon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:url" content="https://bigcow2018.github.io/apps/">
+    <meta property="og:title" content="应用墙 · 全部 Grok 应用">
+    <meta property="og:description" content="任瑞个人网站的应用墙完整列表。共 65 个已在 Grok 上发布的互动应用，按编号排列，可分页浏览或按名称查找。">
+    <meta property="og:image" content="https://bigcow2018.github.io/assets/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="应用墙 · 全部 Grok 应用">
+    <meta name="twitter:description" content="任瑞个人网站的应用墙完整列表。共 65 个已在 Grok 上发布的互动应用，按编号排列，可分页浏览或按名称查找。">
+    <meta name="twitter:image" content="https://bigcow2018.github.io/assets/og.png">
+    <style>
+        @font-face {
+            font-family: "IBM Plex Sans";
+            src: url("../assets/fonts/IBMPlexSans-Regular.woff2") format("woff2");
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: "IBM Plex Sans";
+            src: url("../assets/fonts/IBMPlexSans-SemiBold.woff2") format("woff2");
+            font-weight: 600;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: "IBM Plex Mono";
+            src: url("../assets/fonts/IBMPlexMono-Regular.woff2") format("woff2");
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: "Noto Sans SC Subset";
+            src: url("../assets/fonts/NotoSansSC-Regular-subset.woff2") format("woff2");
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: "Noto Sans SC Subset";
+            src: url("../assets/fonts/NotoSansSC-Bold-subset.woff2") format("woff2");
+            font-weight: 600;
+            font-style: normal;
+            font-display: swap;
+        }
+        :root {
+            --paper: #e3dccb;
+            --sheet: #efe8d6;
+            --ink: #1a1813;
+            --ink-soft: #4d483c;
+            --blueprint: #184272;
+            --blueprint-deep: #102e54;
+            --copper: #7c451d;
+            --steel: #2c4548;
+            --line: #b3aa94;
+            --line-strong: #1a1813;
+            --grid: rgba(24, 66, 114, 0.08);
+            --grid-strong: rgba(24, 66, 114, 0.14);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: "IBM Plex Sans", "Noto Sans SC Subset", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+            line-height: 1.7;
+            font-weight: 400;
+            font-size: 17px;
+        }
+        .mono, .fig, .anno, .dwg-id, .status, .bom-no, .kicker, .plate-caption, .sec-en, .tb-label, .wall-count {
+            font-family: "IBM Plex Mono", "Noto Sans SC Subset", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+        }
+        a { color: var(--blueprint); text-underline-offset: 3px; }
+        a:hover { color: var(--blueprint-deep); }
+        a:focus-visible, .nav-toggle:focus-visible, .nav-toggle-input:focus-visible + .nav-toggle, button:focus-visible {
+            outline: 2px solid var(--copper);
+            outline-offset: 3px;
+        }
+        .skip {
+            position: absolute;
+            left: -999px;
+            top: 0;
+            background: var(--sheet);
+            color: var(--ink);
+            padding: 8px 12px;
+            z-index: 200;
+        }
+        .skip:focus { left: 16px; top: 16px; }
+
+        .frame {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            margin: 14px;
+            min-height: calc(100vh - 28px);
+            background-color: var(--sheet);
+            background-image:
+                linear-gradient(var(--grid-strong) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-strong) 1px, transparent 1px),
+                linear-gradient(var(--grid) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+            background-size: 96px 96px, 96px 96px, 16px 16px, 16px 16px;
+            background-position: -1px -1px;
+            border: 1.5px solid var(--ink);
+        }
+        .frame::before {
+            content: "";
+            position: absolute;
+            inset: 6px;
+            border: 1px solid var(--ink);
+            pointer-events: none;
+            z-index: 5;
+        }
+        .corners span {
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            z-index: 6;
+            pointer-events: none;
+        }
+        .corners .tl { top: -1px; left: -1px; border-top: 3px solid var(--copper); border-left: 3px solid var(--copper); }
+        .corners .tr { top: -1px; right: -1px; border-top: 3px solid var(--copper); border-right: 3px solid var(--copper); }
+        .corners .bl { bottom: -1px; left: -1px; border-bottom: 3px solid var(--copper); border-left: 3px solid var(--copper); }
+        .corners .br { bottom: -1px; right: -1px; border-bottom: 3px solid var(--copper); border-right: 3px solid var(--copper); }
+
+        .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(239, 232, 214, 0.94);
+            border-bottom: 1px solid var(--ink);
+        }
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 64px;
+            position: relative;
+            gap: 16px;
+        }
+        .logo {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--ink);
+            min-height: 44px;
+            padding: 8px 0;
+        }
+        .logo .dwg-id {
+            color: var(--copper);
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+        }
+        .logo strong {
+            font-weight: 600;
+            font-size: 1.05rem;
+            letter-spacing: 0.08em;
+        }
+        .nav-toggle-input {
+            position: absolute;
+            opacity: 0;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+        }
+        .nav-toggle {
+            display: none;
+            width: 44px;
+            height: 44px;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            border: 1px solid var(--ink);
+            background: var(--sheet);
+        }
+        .nav-toggle span {
+            display: block;
+            width: 18px;
+            height: 1.5px;
+            background: var(--ink);
+        }
+        .nav-links { display: flex; gap: 4px 22px; list-style: none; flex-wrap: wrap; justify-content: flex-end; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--ink);
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: baseline;
+            gap: 6px;
+            min-height: 44px;
+            align-items: center;
+        }
+        .nav-links a .n { color: var(--copper); font-size: 0.7rem; letter-spacing: 0.06em; }
+        .nav-links a:hover { color: var(--blueprint); }
+        .nav-links a[aria-current="page"] { color: var(--blueprint); }
+
+        .hero { padding: 48px 0 36px; }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+        .nameplate {
+            justify-self: start;
+            transform: rotate(-2.2deg);
+            width: 200px;
+        }
+        .plate {
+            border: 2px solid var(--ink);
+            background: var(--paper);
+            padding: 10px;
+            position: relative;
+            box-shadow: 3px 3px 0 var(--ink);
+        }
+        .plate::before, .plate::after {
+            content: "";
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--copper);
+            border: 1px solid var(--ink);
+        }
+        .plate::before { top: 6px; left: 6px; }
+        .plate::after { top: 6px; right: 6px; }
+        .plate .rivets-b {
+            position: absolute;
+            left: 6px;
+            right: 6px;
+            bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            pointer-events: none;
+        }
+        .plate .rivets-b i {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--copper);
+            border: 1px solid var(--ink);
+            display: block;
+        }
+        .plate img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border: 1px solid var(--ink);
+            background: #d8d3c4;
+        }
+        .plate-caption {
+            margin-top: 8px;
+            text-align: center;
+            font-size: 0.68rem;
+            letter-spacing: 0.14em;
+            color: var(--copper);
+        }
+        .kicker {
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            color: var(--copper);
+            margin-bottom: 14px;
+        }
+        .docs-hero h1 {
+            font-size: clamp(1.85rem, 5vw, 2.9rem);
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            line-height: 1.2;
+        }
+
+        section { padding: 8px 0 56px; }
+        .bom-no { color: var(--copper); font-size: 0.78rem; letter-spacing: 0.06em; padding-top: 3px; }
+
+        .subnote {
+            margin-bottom: 16px;
+            color: var(--ink-soft);
+            font-size: 0.98rem;
+        }
+        .subnote a { font-weight: 600; text-decoration: none; }
+        .subnote a:hover { text-decoration: underline; }
+        .wall-tools {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 12px 16px;
+            align-items: end;
+            margin-bottom: 16px;
+            border: 1px solid var(--ink);
+            background: rgba(239, 232, 214, 0.65);
+            padding: 10px 14px 12px;
+        }
+        .wall-search { display: block; }
+        .wall-search .tb-label { margin-bottom: 6px; }
+        .wall-search input {
+            display: block;
+            width: 100%;
+            min-height: 44px;
+            border: 1px solid var(--ink);
+            background: var(--sheet);
+            color: var(--ink);
+            padding: 10px 12px;
+            font: inherit;
+            font-size: 0.95rem;
+        }
+        .wall-search input::placeholder { color: var(--ink-soft); }
+        .wall-count {
+            color: var(--copper);
+            font-size: 0.75rem;
+            letter-spacing: 0.08em;
+            white-space: nowrap;
+            padding-bottom: 12px;
+        }
+        .grok-wall {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 12px;
+        }
+        .wall-card {
+            border: 1px solid var(--ink);
+            background: var(--sheet);
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            min-height: 100%;
+        }
+        .wall-card:hover { background: rgba(227, 220, 203, 0.8); color: inherit; }
+        .wall-card[hidden],
+        .wall-card.is-hidden { display: none !important; }
+        .wall-card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid var(--ink);
+            padding: 6px 10px;
+            font-size: 0.68rem;
+            letter-spacing: 0.1em;
+        }
+        .wall-card-head .dwg-id { color: var(--copper); }
+        .wall-card-head .status { color: var(--ink-soft); text-align: right; }
+        .wall-card-body {
+            padding: 12px 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1;
+        }
+        .wall-card-body strong {
+            font-size: 0.98rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            line-height: 1.4;
+            color: var(--ink);
+            flex: 1;
+        }
+        .wall-open {
+            color: var(--blueprint);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .wall-card:hover .wall-open { text-decoration: underline; }
+        .wall-empty {
+            margin-top: 16px;
+            color: var(--ink-soft);
+            font-size: 0.95rem;
+        }
+
+        .doc-pager {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px 12px;
+            margin-top: 0;
+            padding: 10px 16px;
+            border: 1px solid var(--ink);
+            border-top: 0;
+            background: rgba(239, 232, 214, 0.65);
+            font-size: 0.85rem;
+            color: var(--ink-soft);
+        }
+        .doc-pager-total { color: var(--ink); }
+        .doc-pager-size select,
+        .doc-pager-jump input {
+            font-family: "IBM Plex Mono", "Noto Sans SC Subset", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+            font-size: 0.85rem;
+            border: 1px solid var(--ink);
+            background: var(--sheet);
+            color: var(--ink);
+            min-height: 36px;
+            padding: 0 8px;
+        }
+        .doc-pager-jump input {
+            width: 3.4em;
+            text-align: center;
+            margin: 0 4px;
+            -moz-appearance: textfield;
+        }
+        .doc-pager-jump input::-webkit-outer-spin-button,
+        .doc-pager-jump input::-webkit-inner-spin-button { appearance: none; margin: 0; }
+        .doc-pager-pages { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+        .doc-pager-btn {
+            min-width: 36px;
+            min-height: 36px;
+            padding: 0 8px;
+            border: 1px solid var(--ink);
+            background: var(--sheet);
+            color: var(--ink);
+            cursor: pointer;
+            font-family: "IBM Plex Mono", "Noto Sans SC Subset", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+            font-size: 0.85rem;
+            line-height: 1;
+        }
+        .doc-pager-btn[aria-current="page"] {
+            background: var(--blueprint);
+            color: var(--sheet);
+            border-color: var(--blueprint-deep);
+        }
+        .doc-pager-btn:hover:not(:disabled):not([aria-current="page"]) {
+            background: var(--paper);
+            color: var(--blueprint);
+        }
+        .doc-pager-btn:disabled {
+            color: var(--line);
+            background: var(--paper);
+            cursor: not-allowed;
+        }
+        .doc-pager-ellipsis {
+            min-width: 36px;
+            text-align: center;
+            color: var(--ink-soft);
+            font-family: "IBM Plex Mono", "Noto Sans SC Subset", ui-monospace, monospace;
+        }
+        .doc-pager-jump { display: inline-flex; align-items: center; gap: 0; }
+
+        footer.title-block { padding: 0 0 28px; margin-top: auto; }
+        .tb {
+            border: 1px solid var(--ink);
+            display: grid;
+            grid-template-columns: 1.1fr 1.6fr 0.9fr;
+            background: var(--sheet);
+        }
+        .tb div { padding: 10px 14px; }
+        .tb div + div { border-left: 1px solid var(--ink); }
+        .tb-label {
+            display: block;
+            font-size: 0.65rem;
+            letter-spacing: 0.12em;
+            color: var(--copper);
+            margin-bottom: 2px;
+        }
+        .tb-quote {
+            grid-column: 1 / -1;
+            border-top: 1px solid var(--ink);
+            color: var(--ink-soft);
+            font-size: 0.88rem;
+        }
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 18px;
+            list-style: none;
+            margin-bottom: 14px;
+        }
+        .footer-links a {
+            color: var(--ink-soft);
+            text-decoration: none;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.88rem;
+        }
+        .footer-links a:hover { color: var(--blueprint); }
+        .footer-links a[aria-current="page"] { color: var(--blueprint); }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+        }
+
+        @media (max-width: 800px) {
+            body { font-size: 16px; }
+            .frame { margin: 8px; min-height: calc(100vh - 16px); }
+            .frame::before { inset: 4px; }
+            .wrap { padding: 0 16px; }
+            .nav-toggle { display: flex; }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 64px;
+                left: -16px;
+                right: -16px;
+                flex-direction: column;
+                gap: 0;
+                background: var(--sheet);
+                border-bottom: 1px solid var(--ink);
+                border-top: 1px solid var(--ink);
+                padding: 6px 16px 10px;
+            }
+            .nav-links a { width: 100%; }
+            #nav-toggle:checked ~ .nav-links { display: flex; }
+            .hero { padding: 32px 0 28px; }
+            .hero-grid { grid-template-columns: 1fr; gap: 24px; }
+            .nameplate { transform: none; width: 132px; }
+            .docs-hero h1 { font-size: clamp(1.7rem, 8vw, 2.2rem); }
+            .wall-tools { grid-template-columns: 1fr; gap: 4px; }
+            .wall-count { padding-bottom: 0; }
+            .doc-pager { justify-content: flex-start; padding: 10px 12px; }
+            .tb { grid-template-columns: 1fr; }
+            .tb div + div { border-left: 0; border-top: 1px solid var(--ink); }
+            .tb-quote { grid-column: auto; }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip" href="#main">跳到正文</a>
+    <div class="frame">
+        <div class="corners" aria-hidden="true">
+            <span class="tl"></span><span class="tr"></span>
+            <span class="bl"></span><span class="br"></span>
+        </div>
+
+        <nav>
+            <div class="wrap nav-inner">
+                <a href="/" class="logo">
+                    <span class="dwg-id">DWG A-00</span>
+                    <strong>数字土地</strong>
+                </a>
+                <input type="checkbox" id="nav-toggle" class="nav-toggle-input">
+                <label for="nav-toggle" class="nav-toggle" aria-label="打开或关闭菜单">
+                    <span></span><span></span><span></span>
+                </label>
+                <ul class="nav-links">
+                    <li><a href="/#about"><span class="n mono">01</span>关于</a></li>
+                    <li><a href="/#projects"><span class="n mono">02</span>项目</a></li>
+                    <li><a href="/#grok-apps" aria-current="page"><span class="n mono">03</span>应用墙</a></li>
+                    <li><a href="/labs/"><span class="n mono">04</span>实验</a></li>
+                    <li><a href="/instruments/"><span class="n mono">05</span>教学仪器</a></li>
+                    <li><a href="/docs/"><span class="n mono">06</span>资料</a></li>
+                    <li><a href="/#tools"><span class="n mono">07</span>工具</a></li>
+                    <li><a href="/#contact"><span class="n mono">08</span>联系</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <main id="main">
+            <header class="hero docs-hero">
+                <div class="wrap hero-grid">
+                    <figure class="nameplate">
+                        <div class="plate">
+                            <img src="../assets/avatar.png" width="160" height="160" alt="任瑞的 GitHub 头像">
+                            <div class="rivets-b" aria-hidden="true"><i></i><i></i></div>
+                        </div>
+                        <figcaption class="plate-caption">STAMP · 数字土地</figcaption>
+                    </figure>
+                    <div class="hero-copy">
+                        <p class="kicker">FIG. 03 &nbsp;/&nbsp; GROK APPS &nbsp;/&nbsp; 应用墙</p>
+                        <h1>应用墙</h1>
+                    </div>
+                </div>
+            </header>
+
+            <section>
+                <div class="wrap">
+                    <p class="subnote">共 65 个已在 Grok 上发布的互动应用，均可在新标签页打开。下面按资料库中的名称列出。<a href="/#grok-apps">返回首页应用墙</a></p>
+                    <form class="wall-tools" id="app-search" action="/apps/" method="get" role="search">
+                        <label class="wall-search" for="grok-app-filter">
+                            <span class="tb-label">SEARCH</span>
+                            <input type="search" id="grok-app-filter" name="q" placeholder="按名称查找" autocomplete="off">
+                        </label>
+                        <p class="wall-count mono" id="grok-app-count" aria-live="polite">65 / 65</p>
+                    </form>
+                    <div class="grok-wall" id="grok-app-wall">
+                        <a class="wall-card" href="https://arch-wind-island-yonder.grok.me" target="_blank" rel="noopener" data-title="手机凸面镜模拟铁碳合金显微观察动画">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-01</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>手机凸面镜模拟铁碳合金显微观察动画</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://stone-blend-ember-valley.grok.me" target="_blank" rel="noopener" data-title="利用手势模型生成ar写字演示应用">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-02</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>利用手势模型生成AR写字演示应用</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://cosmic-lilac-branch-thunder.grok.me" target="_blank" rel="noopener" data-title="生成音乐符号手势识别纯音乐app">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-03</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>生成音乐符号手势识别纯音乐App</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://granite-iris-plaza-sky.grok.me" target="_blank" rel="noopener" data-title="通过手机前置摄像头实现hashemghaili项目功能">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-04</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>通过手机前置摄像头实现HashemGhaili项目功能</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://forge-sage-leaf-able.grok.me" target="_blank" rel="noopener" data-title="石头剪刀布手势识别游戏开发">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-05</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>石头剪刀布手势识别游戏开发</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://sapphire-clover-forest-wind.grok.me" target="_blank" rel="noopener" data-title="通过手机识别物品电脑端计算的应用开发参考x帖子开源代码">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-06</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>通过手机识别物品电脑端计算的应用开发参考X帖子开源代码</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://vivid-palm-iris-vivid.grok.me" target="_blank" rel="noopener" data-title="手机前置后置摄像头识别人体骨骼模型">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-07</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>手机前置后置摄像头识别人体骨骼模型</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://ivory-amber-blend-wood.grok.me" target="_blank" rel="noopener" data-title="wi-fi心跳检测技术原理方法与手机应用可行性分析">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-08</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>Wi-Fi心跳检测技术原理方法与手机应用可行性分析</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://topaz-monarch-blue-clear.grok.me" target="_blank" rel="noopener" data-title="眼睛里的光眼球反射重建应用">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-09</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>眼睛里的光眼球反射重建应用</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://eagle-bird-apple-crystal.grok.me" target="_blank" rel="noopener" data-title="小人真实互动游戏二次修改开发">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-10</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>小人真实互动游戏二次修改开发</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://spark-vivid-ocean-yarrow.grok.me" target="_blank" rel="noopener" data-title="手机ppg脉搏心率血氧监测app">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-11</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>手机PPG脉搏心率血氧监测App</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://zest-juniper-light-pepper.grok.me" target="_blank" rel="noopener" data-title="查找飞机发动机模型拆机互动演示代码">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-12</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>查找飞机发动机模型拆机互动演示代码</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://crane-meadow-bold-fern.grok.me" target="_blank" rel="noopener" data-title="手机教学识别系统用手机后置摄像头识别幻灯片胶片并转换3d模型">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-13</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>手机教学识别系统用手机后置摄像头识别幻灯片胶片并转换3D模型</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://dream-blaze-blaze-willow.grok.me" target="_blank" rel="noopener" data-title="mose3 3d 点轨迹预测与 horn 拟合">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-14</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>MoSE3 3D 点轨迹预测与 Horn 拟合</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://cliff-eagle-crystal-topaz.grok.me" target="_blank" rel="noopener" data-title="实时手机热成像手持显示">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-15</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>实时手机热成像手持显示</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://brick-cap-yonder-arch.grok.me" target="_blank" rel="noopener" data-title="查看x视频的影子游戏需求">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-16</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>查看X视频的影子游戏需求</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://birch-rose-lark-sage.grok.me" target="_blank" rel="noopener" data-title="3d dancer front camera mode">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-17</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>3D Dancer Front Camera Mode</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://drift-sail-bold-topaz.grok.me" target="_blank" rel="noopener" data-title="4d gaussian splatting mobile stream">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-18</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>4D Gaussian Splatting Mobile Stream</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://wind-marble-zenith-bird.grok.me" target="_blank" rel="noopener" data-title="jk beauty dance visualization in gork">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-19</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>JK Beauty Dance Visualization in Gork</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://solar-kite-slate-dove.grok.me" target="_blank" rel="noopener" data-title="laya-mlx tetris demo: 3d dynamic gameplay">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-20</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>Laya-MLX Tetris Demo: 3D Dynamic Gameplay</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://fjord-gold-craft-finch.grok.me" target="_blank" rel="noopener" data-title="ai hand gesture drawing app">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-21</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>AI Hand Gesture Drawing App</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://bamboo-opal-acorn-wood.grok.me" target="_blank" rel="noopener" data-title="mobile camera ai app development">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-22</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>Mobile Camera AI App Development</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://hill-quiet-reef-tiger.grok.me" target="_blank" rel="noopener" data-title="real-time gesture shooting game with fly swatting">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-23</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>Real-time gesture shooting game with fly swatting</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://shale-blend-bay-shadow.grok.me" target="_blank" rel="noopener" data-title="gork app: 3d holographic cat interactions">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-24</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>Gork App: 3D Holographic Cat Interactions</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://cedar-granite-terra-crisp.grok.me" target="_blank" rel="noopener" data-title="barcode scanner vr game">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-25</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>Barcode scanner VR game</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://glow-arrow-drum-king.grok.me" target="_blank" rel="noopener" data-title="ai intelligent football prediction app">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-26</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>AI Intelligent Football Prediction App</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://sage-swift-breeze-urban.grok.me" target="_blank" rel="noopener" data-title="smartphone tomato recognition for agricultural analytics">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-27</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>Smartphone Tomato Recognition for Agricultural Analytics</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://lion-mist-apple-birch.grok.me" target="_blank" rel="noopener" data-title="3d space scanner from video">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-28</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>3D Space Scanner from Video</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://acre-zephyr-glow-river.grok.me" target="_blank" rel="noopener" data-title="mobile camera corn health monitoring">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-29</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>Mobile Camera Corn Health Monitoring</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://sunny-meadow-fleet-gold.grok.me" target="_blank" rel="noopener" data-title="tetris vibration sound control directions">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-30</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>Tetris Vibration Sound Control Directions</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://glade-nova-wave-blue.grok.me" target="_blank" rel="noopener" data-title="6d姿态追踪手机摄像头项目教程">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-31</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>6D姿态追踪手机摄像头项目教程</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://heart-otter-maple-craft.grok.me" target="_blank" rel="noopener" data-title="ai cube app: 3d gesture tutorial">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-32</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>AI Cube App: 3D Gesture Tutorial</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://storm-flame-drift-willow.grok.me" target="_blank" rel="noopener" data-title="mobile front back cameras real-time interaction game">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-33</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>Mobile front back cameras real-time interaction game</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://horizon-stone-berry-star.grok.me" target="_blank" rel="noopener" data-title="mobile camera ai for iv vascular guidance">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-34</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>Mobile Camera AI for IV Vascular Guidance</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://hill-grove-lagoon-apex.grok.me" target="_blank" rel="noopener" data-title="人体骨骼实时识别应用">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-35</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>人体骨骼实时识别应用</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://fleet-arrow-cactus-shadow.grok.me" target="_blank" rel="noopener" data-title="multi-sensor fusion ar interaction">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-36</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>Multi-Sensor Fusion AR Interaction</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://island-ruby-reef-quiet.grok.me" target="_blank" rel="noopener" data-title="ai-powered real watch tracker">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-37</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>AI-Powered Real Watch Tracker</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://sunny-zest-ocean-rapid.grok.me" target="_blank" rel="noopener" data-title="手指康复训练：摄像头手势识别">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-38</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>手指康复训练：摄像头手势识别</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://swift-orbit-civic-aurora.grok.me" target="_blank" rel="noopener" data-title="mobile phone music instrument app">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-39</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>Mobile Phone Music Instrument App</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://tulip-bolt-bay-branch.grok.me" target="_blank" rel="noopener" data-title="手机后置摄像头gork应用">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-40</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>手机后置摄像头Gork应用</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://crisp-tulip-trail-crane.grok.me" target="_blank" rel="noopener" data-title="chalk person gesture dance project">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-41</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>Chalk Person Gesture Dance Project</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://garden-arch-sage-flame.grok.me" target="_blank" rel="noopener" data-title="real-time object isolation using phone cameras">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-42</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>Real-time object isolation using phone cameras</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://crane-green-craft-pearl.grok.me" target="_blank" rel="noopener" data-title="隔空画画：摄像头指尖绘画">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-43</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>隔空画画：摄像头指尖绘画</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://flora-fern-lark-brush.grok.me" target="_blank" rel="noopener" data-title="听路 hearpath 手机盲导">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-44</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>听路 HearPath 手机盲导</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://sky-royal-moon-lunar.grok.me" target="_blank" rel="noopener" data-title="蚊lock 手机应用教程">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-45</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>蚊LOCK 手机应用教程</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://spark-rose-rocket-eagle.grok.me" target="_blank" rel="noopener" data-title="lenscout: hidden camera detector">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-46</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>Lenscout: Hidden Camera Detector</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://jolly-solar-fjord-otter.grok.me" target="_blank" rel="noopener" data-title="classgaze mobile classroom discipline">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-47</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>ClassGaze Mobile Classroom Discipline</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://velvet-cabin-arrow-yonder.grok.me" target="_blank" rel="noopener" data-title="eyeball-controlled quad drone game">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-48</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>Eyeball-Controlled Quad Drone Game</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://spark-beam-rocket-topaz.grok.me" target="_blank" rel="noopener" data-title="消影：视频真抹物体">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-49</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>消影：视频真抹物体</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://lark-plaza-zinc-falcon.grok.me" target="_blank" rel="noopener" data-title="hazardlens: smartphone camera road hazard detector">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-50</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>HAZARDLENS: Smartphone Camera Road Hazard Detector</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://kite-branch-brick-storm.grok.me" target="_blank" rel="noopener" data-title="手机网页闪光灯主动深度点云">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-51</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>手机网页闪光灯主动深度点云</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://willow-arch-clear-sail.grok.me" target="_blank" rel="noopener" data-title="掌上汉王手写板">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-52</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>掌上汉王手写板</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://blend-scarlet-clear-lion.grok.me" target="_blank" rel="noopener" data-title="aero air mouse: phone gyro tracking">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-53</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>Aero Air Mouse: Phone Gyro Tracking</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://kind-island-flame-dream.grok.me" target="_blank" rel="noopener" data-title="ai sop monitor app">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-54</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>AI SOP Monitor App</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://drift-quiet-prism-stone.grok.me" target="_blank" rel="noopener" data-title="holographic gesture robot dog app">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-55</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>Holographic Gesture Robot Dog App</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://quiet-gem-pilot-bloom.grok.me" target="_blank" rel="noopener" data-title="manus gesture coding prototype">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-56</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>Manus Gesture Coding Prototype</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://finch-cobalt-lotus-falcon.grok.me" target="_blank" rel="noopener" data-title="fj type: web hand tracking english typing">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-57</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>FJ Type: Web Hand Tracking English Typing</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://forge-glade-silver-mist.grok.me" target="_blank" rel="noopener" data-title="eyeson: real-time object detection">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-58</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>EyesOn: Real-Time Object Detection</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://bird-orbit-coral-moon.grok.me" target="_blank" rel="noopener" data-title="elder fall detection on mobile camera">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-59</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>Elder Fall Detection on Mobile Camera</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://sage-star-zippy-drift.grok.me" target="_blank" rel="noopener" data-title="手机材料力学拉伸模拟实验">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-60</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>手机材料力学拉伸模拟实验</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://crisp-star-pearl-green.grok.me" target="_blank" rel="noopener" data-title="手机摄像头测试车刀切削力与振动">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-61</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>手机摄像头测试车刀切削力与振动</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://rapid-trail-glow-yellow.grok.me" target="_blank" rel="noopener" data-title="时空手机应用开发">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-62</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>时空手机应用开发</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://plaza-able-king-island.grok.me" target="_blank" rel="noopener" data-title="chatgpt6.3 听声音判断发动机好坏">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-63</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>ChatGPT6.3 听声音判断发动机好坏</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://lake-dawn-sapphire-beam.grok.me" target="_blank" rel="noopener" data-title="赛博烟花立方体全息显示分析">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-64</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>赛博烟花立方体全息显示分析</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                        <a class="wall-card" href="https://horizon-finch-eagle-tulip.grok.me" target="_blank" rel="noopener" data-title="数字艺术家ar圣诞树互动项目">
+                            <span class="wall-card-head">
+                                <span class="dwg-id">DWG 03-65</span>
+                                <span class="status">GROK / 已发布</span>
+                            </span>
+                            <span class="wall-card-body">
+                                <strong>数字艺术家AR圣诞树互动项目</strong>
+                                <span class="wall-open">打开应用</span>
+                            </span>
+                        </a>
+                    </div>
+                    <p class="wall-empty" id="grok-app-empty" hidden>没有名称匹配的应用。</p>
+                    <nav class="doc-pager" id="doc-pager" aria-label="应用分页">
+                        <span class="doc-pager-total mono" id="doc-pager-total">共 0 条</span>
+                        <label class="doc-pager-size">
+                            <select id="doc-pager-size" aria-label="每页条数">
+                                <option value="15" selected>15条/页</option>
+                                <option value="30">30条/页</option>
+                                <option value="45">45条/页</option>
+                                <option value="60">60条/页</option>
+                            </select>
+                        </label>
+                        <div class="doc-pager-pages" id="doc-pager-pages"></div>
+                        <form class="doc-pager-jump" id="doc-pager-jump" action="#">
+                            <label>前往 <input type="number" id="doc-pager-goto" min="1" inputmode="numeric" aria-label="前往页码"> 页</label>
+                        </form>
+                    </nav>
+                </div>
+            </section>
+        </main>
+
+        <footer class="title-block">
+            <div class="wrap">
+                <ul class="footer-links">
+                    <li><a href="/#about">01 关于</a></li>
+                    <li><a href="/#projects">02 项目</a></li>
+                    <li><a href="/#grok-apps" aria-current="page">03 应用墙</a></li>
+                    <li><a href="/labs/">04 实验</a></li>
+                    <li><a href="/instruments/">05 教学仪器</a></li>
+                    <li><a href="/docs/">06 资料</a></li>
+                    <li><a href="/#tools">07 工具</a></li>
+                    <li><a href="/#contact">08 联系</a></li>
+                    <li><a href="https://github.com/bigcow2018" target="_blank" rel="noopener">GitHub</a></li>
+                </ul>
+                <div class="tb">
+                    <div>
+                        <span class="tb-label">OWNER</span>
+                        任瑞 · 数字土地
+                    </div>
+                    <div>
+                        <span class="tb-label">TITLE</span>
+                        应用墙
+                    </div>
+                    <div>
+                        <span class="tb-label">REV / DATE</span>
+                        B &nbsp;/&nbsp; 2026-11-23
+                    </div>
+                    <div class="tb-quote">“哪怕现在没人访问，十年以后回头看，它也可能成为你最珍贵的数字资产。”</div>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <script>
+        document.querySelectorAll('.nav-links a').forEach(function (link) {
+            link.addEventListener('click', function () {
+                var toggle = document.getElementById('nav-toggle');
+                if (toggle) toggle.checked = false;
+            });
+        });
+        (function () {
+            var wall = document.getElementById('grok-app-wall');
+            var pager = document.getElementById('doc-pager');
+            var totalEl = document.getElementById('doc-pager-total');
+            var sizeEl = document.getElementById('doc-pager-size');
+            var pagesEl = document.getElementById('doc-pager-pages');
+            var jumpForm = document.getElementById('doc-pager-jump');
+            var gotoEl = document.getElementById('doc-pager-goto');
+            var searchForm = document.getElementById('app-search');
+            var input = document.getElementById('grok-app-filter');
+            var count = document.getElementById('grok-app-count');
+            var empty = document.getElementById('grok-app-empty');
+            if (!wall || !pager || !pagesEl) return;
+            var cards = Array.prototype.slice.call(wall.querySelectorAll('.wall-card'));
+            var all = cards.length;
+            var allowed = [15, 30, 45, 60];
+            var size = 15;
+            var page = 1;
+            var query = '';
+
+            function norm(s) { return String(s || '').trim().toLowerCase(); }
+
+            function matches() {
+                if (!query) return cards.slice();
+                return cards.filter(function (card) {
+                    var idEl = card.querySelector('.dwg-id');
+                    var hay = norm((card.getAttribute('data-title') || '') + ' ' + (idEl ? idEl.textContent : '') + ' ' + (card.textContent || ''));
+                    return hay.indexOf(query) !== -1;
+                });
+            }
+
+            function pageCount(n) {
+                return Math.max(1, Math.ceil(n / size) || 1);
+            }
+
+            function visiblePages(current, last) {
+                if (last <= 8) {
+                    var out0 = [];
+                    for (var k = 1; k <= last; k++) out0.push(k);
+                    return out0;
+                }
+                var mark = {};
+                function add(p) { if (p >= 1 && p <= last) mark[p] = true; }
+                add(1); add(last);
+                var i;
+                for (i = current - 2; i <= current + 2; i++) add(i);
+                if (current <= 4) { for (i = 1; i <= 6; i++) add(i); }
+                if (current >= last - 3) { for (i = last - 5; i <= last; i++) add(i); }
+                var keys = Object.keys(mark).map(Number).sort(function (a, b) { return a - b; });
+                var out = [];
+                for (i = 0; i < keys.length; i++) {
+                    if (i > 0 && keys[i] - keys[i - 1] > 1) out.push('…');
+                    out.push(keys[i]);
+                }
+                return out;
+            }
+
+            function btn(label, opts) {
+                var b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'doc-pager-btn';
+                b.textContent = label;
+                if (opts.label) b.setAttribute('aria-label', opts.label);
+                if (opts.current) b.setAttribute('aria-current', 'page');
+                if (opts.disabled) b.disabled = true;
+                if (opts.go) {
+                    b.addEventListener('click', function () {
+                        page = opts.go;
+                        render();
+                    });
+                }
+                return b;
+            }
+
+            function render() {
+                var list = matches();
+                var total = list.length;
+                var last = pageCount(total);
+                if (page < 1) page = 1;
+                if (page > last) page = last;
+                var start = (page - 1) * size;
+                var end = start + size;
+                var show = {};
+                for (var i = start; i < Math.min(end, total); i++) show[cards.indexOf(list[i])] = true;
+                for (var j = 0; j < cards.length; j++) {
+                    var hide = !show[j];
+                    cards[j].hidden = hide;
+                    cards[j].classList.toggle('is-hidden', hide);
+                }
+                if (totalEl) totalEl.textContent = '共 ' + total + ' 条';
+                if (count) count.textContent = total + ' / ' + all;
+                if (empty) empty.hidden = total !== 0;
+                if (gotoEl) {
+                    gotoEl.max = String(last);
+                    gotoEl.placeholder = String(page);
+                }
+                pagesEl.textContent = '';
+                pagesEl.appendChild(btn('‹', { label: '上一页', disabled: page <= 1, go: page - 1 }));
+                visiblePages(page, last).forEach(function (item) {
+                    if (item === '…') {
+                        var e = document.createElement('span');
+                        e.className = 'doc-pager-ellipsis';
+                        e.textContent = '…';
+                        e.setAttribute('aria-hidden', 'true');
+                        pagesEl.appendChild(e);
+                    } else {
+                        pagesEl.appendChild(btn(String(item), { current: item === page, go: item }));
+                    }
+                });
+                pagesEl.appendChild(btn('›', { label: '下一页', disabled: page >= last, go: page + 1 }));
+                try {
+                    var url = new URL(window.location.href);
+                    if (page === 1) url.searchParams.delete('page'); else url.searchParams.set('page', String(page));
+                    if (size === 15) url.searchParams.delete('size'); else url.searchParams.set('size', String(size));
+                    if (query) url.searchParams.set('q', input ? input.value.trim() : query); else url.searchParams.delete('q');
+                    var next = url.pathname + url.search + url.hash;
+                    if (next !== window.location.pathname + window.location.search + window.location.hash) {
+                        history.replaceState(null, '', next);
+                    }
+                } catch (err) {}
+            }
+
+            function readUrl() {
+                try {
+                    var url = new URL(window.location.href);
+                    var s = parseInt(url.searchParams.get('size'), 10);
+                    if (allowed.indexOf(s) !== -1) size = s;
+                    var q = url.searchParams.get('q');
+                    if (q) {
+                        if (input) input.value = q;
+                        query = norm(q);
+                    }
+                    var p = parseInt(url.searchParams.get('page'), 10);
+                    if (p >= 1) page = p;
+                } catch (err) {}
+                if (sizeEl) sizeEl.value = String(size);
+            }
+
+            if (sizeEl) {
+                sizeEl.addEventListener('change', function () {
+                    var s = parseInt(sizeEl.value, 10);
+                    if (allowed.indexOf(s) !== -1) size = s;
+                    page = 1;
+                    render();
+                });
+            }
+            if (jumpForm) {
+                jumpForm.addEventListener('submit', function (ev) {
+                    ev.preventDefault();
+                    var p = parseInt(gotoEl && gotoEl.value, 10);
+                    if (!isNaN(p)) {
+                        page = p;
+                        render();
+                    }
+                    if (gotoEl) gotoEl.value = '';
+                });
+            }
+            if (input) {
+                input.addEventListener('input', function () {
+                    query = norm(input.value);
+                    page = 1;
+                    render();
+                });
+                input.addEventListener('search', function () {
+                    query = norm(input.value);
+                    page = 1;
+                    render();
+                });
+            }
+            if (searchForm) {
+                searchForm.addEventListener('submit', function (ev) {
+                    ev.preventDefault();
+                    query = norm(input ? input.value : '');
+                    page = 1;
+                    render();
+                });
+            }
+            readUrl();
+            render();
+        })();
+    </script>
+</body>
+</html>
