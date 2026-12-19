@@ -509,7 +509,11 @@
             align-items: center;
         }
         .contact-box p { color: var(--ink-soft); max-width: 36em; margin-top: 8px; }
+        .contact-box p.contact-email { color: var(--ink); margin-top: 10px; font-size: 0.92rem; }
+        .contact-box p.contact-email a { color: var(--blueprint); text-decoration: none; }
+        .contact-box p.contact-email a:hover { text-decoration: underline; }
         .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+        button.ref-link { cursor: pointer; font-family: inherit; }
 
         footer.title-block { padding: 0 0 28px; margin-top: auto; }
         .tb {
@@ -1225,9 +1229,11 @@
                         <div>
                             <h3 style="font-size:1.05rem;font-weight:600;letter-spacing:.08em;margin-bottom:4px;">欢迎来信</h3>
                             <p>欢迎交流机械设计、实验工具、项目合作或任何想法。这是属于我的数字土地，也欢迎你来访。</p>
+                            <p class="contact-email">邮箱：<a class="mono" href="mailto:bigcow2018@gmail.com">bigcow2018@gmail.com</a></p>
                         </div>
                         <div class="contact-actions">
-                            <a href="mailto:bigcow97@qq.com" class="ref-link solid">发送邮件</a>
+                            <a href="mailto:bigcow2018@gmail.com" class="ref-link solid">发送邮件</a>
+                            <button type="button" class="ref-link" id="copy-email-btn" data-email="bigcow2018@gmail.com">复制邮箱</button>
                             <a href="https://github.com/bigcow2018" class="ref-link" target="_blank" rel="noopener">GitHub 主页</a>
                         </div>
                     </div>
@@ -1279,6 +1285,40 @@
             form.addEventListener('submit', function () {
                 var input = document.getElementById('grok-app-filter');
                 if (input && !(input.value || '').trim()) input.disabled = true;
+            });
+        })();
+        (function () {
+            var btn = document.getElementById('copy-email-btn');
+            if (!btn) return;
+            var timer;
+            function done() {
+                btn.textContent = '已复制';
+                clearTimeout(timer);
+                timer = setTimeout(function () { btn.textContent = '复制邮箱'; }, 2000);
+            }
+            btn.addEventListener('click', function () {
+                var email = btn.getAttribute('data-email') || '';
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(email).then(done, function () {
+                        var t = document.createElement('textarea');
+                        t.value = email;
+                        t.style.position = 'fixed';
+                        t.style.opacity = '0';
+                        document.body.appendChild(t);
+                        t.select();
+                        try { document.execCommand('copy'); done(); } catch (e) {}
+                        document.body.removeChild(t);
+                    });
+                } else {
+                    var t = document.createElement('textarea');
+                    t.value = email;
+                    t.style.position = 'fixed';
+                    t.style.opacity = '0';
+                    document.body.appendChild(t);
+                    t.select();
+                    try { document.execCommand('copy'); done(); } catch (e) {}
+                    document.body.removeChild(t);
+                }
             });
         })();
     </script>
