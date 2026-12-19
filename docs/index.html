@@ -290,6 +290,47 @@
         section { padding: 8px 0 56px; }
         .bom-no { color: var(--copper); font-size: 0.78rem; letter-spacing: 0.06em; padding-top: 3px; }
 
+        .wall-tools {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 12px 16px;
+            align-items: end;
+            margin-bottom: 16px;
+            border: 1px solid var(--ink);
+            background: rgba(239, 232, 214, 0.65);
+            padding: 10px 14px 12px;
+        }
+        .wall-search { display: block; }
+        .wall-search .tb-label { margin-bottom: 6px; }
+        .wall-search input {
+            display: block;
+            width: 100%;
+            min-height: 44px;
+            border: 1px solid var(--ink);
+            background: var(--sheet);
+            color: var(--ink);
+            padding: 10px 12px;
+            font: inherit;
+            font-size: 0.95rem;
+        }
+        .wall-search input::placeholder { color: var(--ink-soft); }
+        .wall-count {
+            color: var(--copper);
+            font-size: 0.75rem;
+            letter-spacing: 0.08em;
+            white-space: nowrap;
+            padding-bottom: 12px;
+        }
+        .doc-search-empty {
+            margin-top: 0;
+            padding: 18px 16px;
+            border: 1px solid var(--ink);
+            border-top: 0;
+            background: rgba(239, 232, 214, 0.65);
+            color: var(--ink-soft);
+            font-size: 0.95rem;
+        }
+        .doc-search-empty[hidden] { display: none !important; }
         .doc-list { border: 1px solid var(--ink); background: rgba(239, 232, 214, 0.65); }
         .doc-head, .doc-row {
             display: grid;
@@ -455,6 +496,8 @@
         }
 
         @media (max-width: 800px) {
+            .wall-tools { grid-template-columns: 1fr; gap: 4px; }
+            .wall-count { padding-bottom: 0; }
             body { font-size: 16px; }
             .frame { margin: 8px; min-height: calc(100vh - 16px); }
             .frame::before { inset: 4px; }
@@ -539,6 +582,13 @@
 
             <section>
                 <div class="wrap">
+                    <form class="wall-tools" id="doc-search" action="/docs/" method="get" role="search">
+                        <label class="wall-search" for="doc-filter">
+                            <span class="tb-label">SEARCH</span>
+                            <input type="search" id="doc-filter" name="q" placeholder="按名称或编号查找" autocomplete="off">
+                        </label>
+                        <p class="wall-count mono" id="doc-count" aria-live="polite">23 / 23</p>
+                    </form>
                     <!-- DOCS-LIST:START -->
                     <div class="doc-list">
                         <div class="doc-head">
@@ -725,12 +775,12 @@
                         <div class="doc-row">
                             <span class="bom-no">20261217004</span>
                             <div>
-                                <span class="doc-name">分层压实3D打印机，可3D打印最高强度的CFRP20261217004.pdf.pdf</span>
+                                <span class="doc-name">分层压实3D打印机，可3D打印最高强度的CFRP20261217004.pdf</span>
                                 <span class="doc-size mono">1.9 MB</span>
                             </div>
                             <span class="doc-actions">
-                                <a href="files/%E5%88%86%E5%B1%82%E5%8E%8B%E5%AE%9E3D%E6%89%93%E5%8D%B0%E6%9C%BA%EF%BC%8C%E5%8F%AF3D%E6%89%93%E5%8D%B0%E6%9C%80%E9%AB%98%E5%BC%BA%E5%BA%A6%E7%9A%84CFRP20261217004.pdf.pdf" download="分层压实3D打印机，可3D打印最高强度的CFRP20261217004.pdf.pdf">下载</a>
-                                <a href="files/%E5%88%86%E5%B1%82%E5%8E%8B%E5%AE%9E3D%E6%89%93%E5%8D%B0%E6%9C%BA%EF%BC%8C%E5%8F%AF3D%E6%89%93%E5%8D%B0%E6%9C%80%E9%AB%98%E5%BC%BA%E5%BA%A6%E7%9A%84CFRP20261217004.pdf.pdf" target="_blank" rel="noopener">打开</a>
+                                <a href="files/%E5%88%86%E5%B1%82%E5%8E%8B%E5%AE%9E3D%E6%89%93%E5%8D%B0%E6%9C%BA%EF%BC%8C%E5%8F%AF3D%E6%89%93%E5%8D%B0%E6%9C%80%E9%AB%98%E5%BC%BA%E5%BA%A6%E7%9A%84CFRP20261217004.pdf" download="分层压实3D打印机，可3D打印最高强度的CFRP20261217004.pdf">下载</a>
+                                <a href="files/%E5%88%86%E5%B1%82%E5%8E%8B%E5%AE%9E3D%E6%89%93%E5%8D%B0%E6%9C%BA%EF%BC%8C%E5%8F%AF3D%E6%89%93%E5%8D%B0%E6%9C%80%E9%AB%98%E5%BC%BA%E5%BA%A6%E7%9A%84CFRP20261217004.pdf" target="_blank" rel="noopener">打开</a>
                             </span>
                         </div>
                         <div class="doc-row">
@@ -801,6 +851,7 @@
                         </div>
                     </div>
                     <!-- DOCS-LIST:END -->
+                    <p class="doc-search-empty" id="doc-search-empty" hidden>没有匹配的技术文档。</p>
                     <nav class="doc-pager" id="doc-pager" aria-label="资料分页">
                         <span class="doc-pager-total mono" id="doc-pager-total">共 0 条</span>
                         <label class="doc-pager-size">
@@ -866,18 +917,35 @@
             var jumpForm = document.getElementById('doc-pager-jump');
             var gotoEl = document.getElementById('doc-pager-goto');
             if (!list || !pager || !pagesEl) return;
-            var rows = list.querySelectorAll('.doc-row');
-            var total = rows.length;
+            var rows = Array.prototype.slice.call(list.querySelectorAll('.doc-row'));
+            var all = rows.length;
+            var searchForm = document.getElementById('doc-search');
+            var input = document.getElementById('doc-filter');
+            var countEl = document.getElementById('doc-count');
+            var emptyEl = document.getElementById('doc-search-empty');
+            var query = '';
+
+            function norm(v) { return String(v || '').trim().toLowerCase(); }
+
+            function matches() {
+                if (!query) return rows.slice();
+                return rows.filter(function (row) {
+                    var nameEl = row.querySelector('.doc-name');
+                    var noEl = row.querySelector('.bom-no');
+                    var hay = norm((nameEl ? nameEl.textContent : '') + ' ' + (noEl ? noEl.textContent : ''));
+                    return hay.indexOf(query) !== -1;
+                });
+            }
             var allowed = [10, 20, 50];
             var size = 10;
             var page = 1;
 
-            function pageCount() {
-                return Math.max(1, Math.ceil(total / size) || 1);
+            function pageCount(n) {
+                return Math.max(1, Math.ceil(n / size) || 1);
             }
 
-            function clamp() {
-                var n = pageCount();
+            function clamp(n) {
+                n = pageCount(n);
                 if (page < 1) page = 1;
                 if (page > n) page = n;
             }
@@ -929,22 +997,27 @@
             }
 
             function render() {
-                clamp();
+                var matched = matches();
+                var total = matched.length;
+                clamp(total);
                 var start = (page - 1) * size;
                 var end = start + size;
+                var show = matched.slice(start, end);
                 for (var i = 0; i < rows.length; i++) {
-                    var hide = (i < start || i >= end);
+                    var hide = show.indexOf(rows[i]) === -1;
                     rows[i].hidden = hide;
                     rows[i].classList.toggle('is-hidden', hide);
-                    rows[i].classList.toggle('is-first-visible', !hide && i === start);
+                    rows[i].classList.toggle('is-first-visible', !hide && rows[i] === show[0]);
                 }
                 if (totalEl) totalEl.textContent = '共 ' + total + ' 条';
+                if (countEl) countEl.textContent = total + ' / ' + all;
+                if (emptyEl) emptyEl.hidden = total !== 0;
                 if (gotoEl) {
-                    gotoEl.max = String(pageCount());
+                    gotoEl.max = String(pageCount(total));
                     gotoEl.placeholder = String(page);
                 }
                 pagesEl.textContent = '';
-                var last = pageCount();
+                var last = pageCount(total);
                 pagesEl.appendChild(btn('‹', { label: '上一页', disabled: page <= 1, go: page - 1 }));
                 visiblePages(page, last).forEach(function (item) {
                     if (item === '…') {
@@ -964,6 +1037,8 @@
                     else url.searchParams.set('page', String(page));
                     if (size === 10) url.searchParams.delete('size');
                     else url.searchParams.set('size', String(size));
+                    if (query) url.searchParams.set('q', input ? input.value.trim() : query);
+                    else url.searchParams.delete('q');
                     var next = url.pathname + url.search + url.hash;
                     if (next !== window.location.pathname + window.location.search + window.location.hash) {
                         history.replaceState(null, '', next);
@@ -976,6 +1051,11 @@
                     var url = new URL(window.location.href);
                     var s = parseInt(url.searchParams.get('size'), 10);
                     if (allowed.indexOf(s) !== -1) size = s;
+                    var q = url.searchParams.get('q');
+                    if (q) {
+                        if (input) input.value = q;
+                        query = norm(q);
+                    }
                     var p = parseInt(url.searchParams.get('page'), 10);
                     if (p >= 1) page = p;
                 } catch (err) {}
@@ -999,6 +1079,21 @@
                         render();
                     }
                     if (gotoEl) gotoEl.value = '';
+                });
+            }
+            function onSearch() {
+                query = norm(input ? input.value : '');
+                page = 1;
+                render();
+            }
+            if (input) {
+                input.addEventListener('input', onSearch);
+                input.addEventListener('search', onSearch);
+            }
+            if (searchForm) {
+                searchForm.addEventListener('submit', function (ev) {
+                    ev.preventDefault();
+                    onSearch();
                 });
             }
             readUrl();

@@ -356,6 +356,24 @@
             padding-bottom: 4px;
         }
 
+        .rev-log { margin-top: 22px; }
+        .rev-log-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        .rev-log-title::after {
+            content: "";
+            flex: 1;
+            border-top: 1px dashed var(--line);
+        }
+        .bom-head.rev-head, .bom-row.rev-row { grid-template-columns: 96px 1fr auto; }
+        .rev-date { white-space: nowrap; padding-top: 2px; }
+        .rev-links { display: inline-flex; gap: 12px; }
+        .rev-links a { color: var(--blueprint); text-decoration: none; }
+        .rev-links a:hover { text-decoration: underline; }
+        .rev-row:hover { background: rgba(227, 220, 203, 0.8); }
         .about-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -676,6 +694,11 @@
             .wall-tools { grid-template-columns: 1fr; gap: 4px; }
             .wall-count { padding-bottom: 0; }
             .about-col + .about-col { border-left: 0; border-top: 1px solid var(--ink); }
+            .rev-head { display: none; }
+            .bom-head.rev-head, .bom-row.rev-row { grid-template-columns: 84px 1fr auto; gap: 8px; padding: 12px; }
+            .rev-date { font-size: 0.72rem; }
+            .bom-row.rev-row { grid-template-columns: 84px 1fr; }
+            .rev-row .bom-open { grid-column: 2; padding-top: 0; }
             .bom-head { display: none; }
             .bom-head, .bom-row { grid-template-columns: 56px 1fr auto; gap: 8px; padding: 12px; }
             .tool-row { grid-template-columns: 1fr; gap: 4px; }
@@ -763,6 +786,36 @@
                         <div class="about-col">
                             <h3>为什么做这个网站</h3>
                             <p>社交平台的内容可见性由算法决定。个人网站让我可以自己决定内容、结构与展示方式。课程笔记、项目记录、作品集……十年后回头看，它可能成为最珍贵的数字资产。</p>
+                        </div>
+                    </div>
+                    <div class="rev-log" id="recent-log">
+                        <div class="rev-log-title">
+                            <span class="tb-label">RECENT LOG / 最近更新</span>
+                        </div>
+                        <div class="bom rev-table">
+                            <div class="bom-head mono rev-head">
+                                <span>日期</span><span>更新内容</span><span>查看</span>
+                            </div>
+                            <a class="bom-row rev-row" href="/mechanical-design/">
+                                <span class="bom-no mono rev-date">2026-12-19</span>
+                                <span><strong>发布《机械设计》第11版互动课</strong></span>
+                                <span class="bom-open">查看</span>
+                            </a>
+                            <a class="bom-row rev-row" href="/apps/">
+                                <span class="bom-no mono rev-date">2026-12-18</span>
+                                <span><strong>应用墙升级分页浏览，收录 65 个公开互动应用</strong></span>
+                                <span class="bom-open">查看</span>
+                            </a>
+                            <a class="bom-row rev-row" href="/docs/">
+                                <span class="bom-no mono rev-date">2026-12-18</span>
+                                <span><strong>技术文档资料新增 12 份 PDF，累计 23 份</strong></span>
+                                <span class="bom-open">查看</span>
+                            </a>
+                            <div class="bom-row rev-row">
+                                <span class="bom-no mono rev-date">2026-11-27</span>
+                                <span><strong>上线教学仪器资料页与实验汇总页</strong></span>
+                                <span class="bom-open rev-links"><a href="/instruments/">教学仪器</a><a href="/labs/">实验</a></span>
+                            </div>
                         </div>
                     </div>
                 </div>
