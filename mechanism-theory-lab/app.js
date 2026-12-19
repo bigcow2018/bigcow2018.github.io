@@ -1,4 +1,4 @@
-/* 《机械原理实验指导书》静态互动课程引擎 */
+/* 《机械原理实验》静态互动课程引擎 */
 (function () {
   "use strict";
 
@@ -825,7 +825,7 @@
 
     try {
       const page = await fetchPage(safeMeta.id);
-      document.title = page.title + " · 机械原理实验指导书互动课";
+      document.title = page.title + " · 机械原理实验互动课";
 
       const prevMeta = safeIdx > 0 ? flat[safeIdx - 1] : null;
       const nextMeta = safeIdx < flat.length - 1 ? flat[safeIdx + 1] : null;
