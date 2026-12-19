@@ -211,6 +211,16 @@
         }
         .nav-links a .n { color: var(--copper); font-size: 0.7rem; letter-spacing: 0.06em; }
         .nav-links a:hover { color: var(--blueprint); }
+        .nav-links a {
+            transition: color 150ms ease, box-shadow 150ms ease;
+        }
+        .nav-links a.is-current {
+            color: var(--blueprint);
+            font-weight: 600;
+            box-shadow: inset 0 -3px 0 var(--blueprint);
+        }
+        .nav-links a.is-current .n { color: var(--blueprint); }
+        section[id], header.hero { scroll-margin-top: 72px; }
 
         /* Hero */
         .hero { padding: 56px 0 64px; }
@@ -325,6 +335,69 @@
         .ref-link.solid .n { color: #d7c4a4; }
         .ref-link.solid:hover { background: var(--blueprint-deep); color: var(--sheet); }
 
+        /* Spec strip: site overview nameplate */
+        .spec-strip { margin-top: 48px; }
+        .spec-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        .spec-head::after {
+            content: "";
+            flex: 1;
+            border-top: 1px dashed var(--line);
+        }
+        .spec-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            border: 1px solid var(--ink);
+            background: var(--sheet);
+        }
+        .spec-cell {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 2px;
+            padding: 14px 18px 16px;
+            text-decoration: none;
+            color: var(--ink);
+            min-height: 44px;
+            background: var(--sheet);
+        }
+        .spec-cell + .spec-cell { border-left: 1px solid var(--ink); }
+        .spec-cell::before {
+            content: "";
+            position: absolute;
+            top: -1px; left: -1px; right: -1px;
+            height: 3px;
+            background: transparent;
+        }
+        .spec-tag {
+            font-size: 0.66rem;
+            letter-spacing: 0.14em;
+            color: var(--copper);
+        }
+        .spec-num {
+            font-size: 2.1rem;
+            font-weight: 600;
+            line-height: 1.1;
+            letter-spacing: 0.02em;
+            color: var(--ink);
+        }
+        .spec-name {
+            font-size: 0.9rem;
+            color: var(--ink-soft);
+        }
+        .spec-cell:hover {
+            background: var(--paper);
+            color: var(--blueprint-deep);
+        }
+        .spec-cell:hover::before { background: var(--blueprint); }
+        .spec-cell:hover .spec-num { color: var(--blueprint); }
+        .spec-cell:hover .spec-name { color: var(--blueprint-deep); }
+
         /* Sections */
         section { padding: 16px 0 56px; }
         .sec-head {
@@ -430,11 +503,34 @@
         }
         .dwg-card {
             border: 1px solid var(--ink);
+            border-top: 3px solid var(--blueprint);
             background: var(--sheet);
             display: flex;
             flex-direction: column;
             min-height: 100%;
         }
+        #projects .projects-grid { gap: 22px; }
+        #projects .dwg-card-head {
+            background: rgba(24, 66, 114, 0.05);
+            padding: 9px 18px;
+        }
+        #projects .dwg-card-body { padding: 20px 22px 22px; }
+        #projects .dwg-card h3 {
+            font-size: 1.28rem;
+            letter-spacing: 0.05em;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed var(--line);
+            margin-bottom: 12px;
+        }
+        #projects .dwg-card-feature {
+            border-color: var(--blueprint);
+            border-top-color: var(--blueprint);
+            box-shadow: 4px 4px 0 rgba(24, 66, 114, 0.16);
+        }
+        #projects .dwg-card-feature .dwg-card-head {
+            background: rgba(24, 66, 114, 0.10);
+        }
+        #projects .dwg-card-feature h3 { color: var(--blueprint-deep); }
         .dwg-card-head {
             display: flex;
             justify-content: space-between;
@@ -658,8 +754,69 @@
             font-size: 0.95rem;
         }
 
+        /* Restrained hover feel */
+        .ref-link, .dwg-card, .wall-card, .spec-cell, .bom-row, .to-top {
+            transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease, box-shadow 150ms ease, opacity 200ms ease;
+        }
+        .ref-link:hover, .dwg-card:hover, .wall-card:hover, .spec-cell:hover {
+            transform: translateY(-2px);
+        }
+        .ref-link:hover, .wall-card:hover, .spec-cell:hover {
+            box-shadow: 3px 3px 0 rgba(24, 66, 114, 0.14);
+        }
+        .dwg-card:hover {
+            box-shadow: 4px 4px 0 rgba(24, 66, 114, 0.18);
+            border-color: var(--blueprint);
+        }
+        .wall-card:hover { border-color: var(--blueprint); }
+        .bom-row:hover .bom-open { color: var(--blueprint-deep); }
+
+        /* Back to top */
+        .to-top {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            z-index: 40;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 44px;
+            padding: 8px 14px;
+            border: 1px solid var(--ink);
+            background: var(--sheet);
+            color: var(--ink);
+            font-size: 0.78rem;
+            letter-spacing: 0.12em;
+            cursor: pointer;
+            box-shadow: 3px 3px 0 rgba(26, 24, 19, 0.18);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(6px);
+            pointer-events: none;
+        }
+        .to-top .arrow { font-size: 0.95rem; line-height: 1; color: var(--copper); }
+        .to-top.is-visible {
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+            pointer-events: auto;
+        }
+        .to-top:hover {
+            background: var(--blueprint);
+            border-color: var(--blueprint-deep);
+            color: var(--sheet);
+        }
+        .to-top:hover .arrow { color: #d7c4a4; }
+
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
+            .ref-link, .dwg-card, .wall-card, .spec-cell, .bom-row, .to-top, .nav-links a {
+                transition: none;
+            }
+            .ref-link:hover, .dwg-card:hover, .wall-card:hover, .spec-cell:hover {
+                transform: none;
+            }
+            .to-top { transform: none; }
         }
 
         @media (max-width: 800px) {
@@ -706,6 +863,23 @@
             .tb { grid-template-columns: 1fr; }
             .tb div + div { border-left: 0; border-top: 1px solid var(--ink); }
             .tb-quote { grid-column: auto; }
+            .spec-strip { margin-top: 36px; }
+            .spec-grid { grid-template-columns: 1fr 1fr; }
+            .spec-cell { padding: 12px 14px 14px; }
+            .spec-cell + .spec-cell { border-left: 0; }
+            .spec-cell:nth-child(even) { border-left: 1px solid var(--ink); }
+            .spec-cell:nth-child(n+3) { border-top: 1px solid var(--ink); }
+            .spec-cell:last-child { grid-column: 1 / -1; }
+            .spec-num { font-size: 1.8rem; }
+            .nav-links a.is-current { box-shadow: inset 3px 0 0 var(--blueprint); padding-left: 10px; }
+            #projects .dwg-card-body { padding: 18px 16px 18px; }
+            #projects .dwg-card-head { padding: 8px 14px; }
+            .to-top { right: 12px; bottom: 12px; width: 44px; height: 44px; padding: 0; justify-content: center; flex-direction: column; gap: 0; font-size: 0.6rem; letter-spacing: 0.08em; }
+            .to-top .arrow { font-size: 1rem; }
+        }
+        @media (min-width: 801px) and (max-width: 1000px) {
+            .spec-cell { padding: 12px 12px 14px; }
+            .spec-num { font-size: 1.9rem; }
         }
     </style>
 </head>
@@ -760,6 +934,38 @@
                             <a href="/mechanical-design/" class="ref-link"><span class="n mono">C-01</span>机械设计互动课</a>
                             <a href="#contact" class="ref-link"><span class="n mono">08</span>联系我</a>
                         </div>
+                    </div>
+                </div>
+                <div class="wrap spec-strip" aria-labelledby="spec-strip-title">
+                    <div class="spec-head">
+                        <span class="tb-label" id="spec-strip-title">SITE INDEX / 站内概览</span>
+                    </div>
+                    <div class="spec-grid">
+                        <a class="spec-cell" href="#grok-apps">
+                            <span class="spec-tag mono">APPS</span>
+                            <span class="spec-num mono">65</span>
+                            <span class="spec-name">公开互动应用</span>
+                        </a>
+                        <a class="spec-cell" href="/docs/">
+                            <span class="spec-tag mono">DOCS</span>
+                            <span class="spec-num mono">23</span>
+                            <span class="spec-name">技术文档资料</span>
+                        </a>
+                        <a class="spec-cell" href="/instruments/">
+                            <span class="spec-tag mono">INSTR</span>
+                            <span class="spec-num mono">5</span>
+                            <span class="spec-name">教学仪器资料</span>
+                        </a>
+                        <a class="spec-cell" href="/labs/">
+                            <span class="spec-tag mono">LABS</span>
+                            <span class="spec-num mono">4</span>
+                            <span class="spec-name">传感器实验页</span>
+                        </a>
+                        <a class="spec-cell" href="/mechanical-design/">
+                            <span class="spec-tag mono">COURSE</span>
+                            <span class="spec-num mono">1</span>
+                            <span class="spec-name">机械设计互动课</span>
+                        </a>
                     </div>
                 </div>
             </header>
@@ -888,7 +1094,7 @@
                                 </div>
                             </div>
                         </article>
-                        <article class="dwg-card">
+                        <article class="dwg-card dwg-card-feature">
                             <div class="dwg-card-head">
                                 <span class="dwg-id">DWG 02-05</span>
                                 <span class="status">STATUS / 全书上线</span>
@@ -1325,6 +1531,9 @@
             </div>
         </footer>
     </div>
+    <button type="button" class="to-top mono" id="to-top" aria-label="回到顶部" aria-hidden="true" tabindex="-1">
+        <span class="arrow" aria-hidden="true">↑</span><span>TOP</span>
+    </button>
     <script>
         document.querySelectorAll('.nav-links a').forEach(function (link) {
             link.addEventListener('click', function () {
@@ -1373,6 +1582,63 @@
                     document.body.removeChild(t);
                 }
             });
+        })();
+        (function () {
+            var nav = document.querySelector('nav');
+            var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+            var items = links.map(function (a) {
+                return { link: a, section: document.getElementById(a.getAttribute('href').slice(1)) };
+            }).filter(function (x) { return x.section; });
+            var ticking = false;
+            function updateNav() {
+                if (!items.length) return;
+                var offset = (nav ? nav.getBoundingClientRect().height : 64) + 40;
+                var current = null;
+                for (var i = 0; i < items.length; i++) {
+                    if (items[i].section.getBoundingClientRect().top - offset <= 1) current = items[i];
+                }
+                var doc = document.documentElement;
+                if (window.scrollY > 0 && window.innerHeight + window.scrollY >= doc.scrollHeight - 4) {
+                    current = items[items.length - 1];
+                }
+                items.forEach(function (item) {
+                    var on = item === current;
+                    item.link.classList.toggle('is-current', on);
+                    if (on) item.link.setAttribute('aria-current', 'location');
+                    else item.link.removeAttribute('aria-current');
+                });
+            }
+            var topBtn = document.getElementById('to-top');
+            function updateTop() {
+                if (!topBtn) return;
+                var show = window.scrollY > 400;
+                topBtn.classList.toggle('is-visible', show);
+                topBtn.setAttribute('aria-hidden', show ? 'false' : 'true');
+                if (show) topBtn.removeAttribute('tabindex');
+                else topBtn.setAttribute('tabindex', '-1');
+            }
+            function onScroll() {
+                if (ticking) return;
+                ticking = true;
+                window.requestAnimationFrame(function () {
+                    updateNav();
+                    updateTop();
+                    ticking = false;
+                });
+            }
+            window.addEventListener('scroll', onScroll, { passive: true });
+            window.addEventListener('resize', onScroll);
+            window.addEventListener('load', onScroll);
+            updateNav();
+            updateTop();
+            if (topBtn) {
+                topBtn.addEventListener('click', function () {
+                    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+                    var logo = document.querySelector('.logo');
+                    if (logo) logo.focus({ preventScroll: true });
+                });
+            }
         })();
     </script>
 </body>
