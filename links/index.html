@@ -602,7 +602,8 @@
                         <span class="doc-pager-total mono" id="doc-pager-total">共 0 条</span>
                         <label class="doc-pager-size">
                             <select id="doc-pager-size" aria-label="每页条数">
-                                <option value="10" selected>10条/页</option>
+                                <option value="5" selected>5条/页</option>
+                                <option value="10">10条/页</option>
                                 <option value="20">20条/页</option>
                                 <option value="50">50条/页</option>
                             </select>
@@ -665,8 +666,8 @@
             if (!list || !pager || !pagesEl) return;
             var rows = list.querySelectorAll('.doc-row');
             var total = rows.length;
-            var allowed = [10, 20, 50];
-            var size = 10;
+            var allowed = [5, 10, 20, 50];
+            var size = 5;
             var page = 1;
 
             function pageCount() {
