@@ -799,7 +799,7 @@
   /* Page Loading & Routing */
   async function fetchPage(pid) {
     if (pageCache.has(pid)) return pageCache.get(pid);
-    const res = await fetch("data/pages/" + encodeURIComponent(pid) + ".json");
+    const res = await fetch("data/pages/" + encodeURIComponent(pid) + ".json?v=20261220fig");
     if (!res.ok) throw new Error("HTTP " + res.status);
     const data = await res.json();
     pageCache.set(pid, data);

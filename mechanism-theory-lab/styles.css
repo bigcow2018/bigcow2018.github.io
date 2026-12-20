@@ -1133,3 +1133,115 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .brand-title { font-size: 14px; }
   .progress-bar-mini { display: none; }
 }
+
+/* ===== DeepTutor 工程图解 SVG 配色（浅色主题），修复图解黑块 =====
+   对应 DeepTutor .dt-svg-root 规则；网站图解位于 .svg-stage 与放大弹窗 .modal-body 内。 */
+.svg-stage,
+.modal-body {
+  --dt-fg: #1c1816;
+  --dt-muted-fg: #6d645a;
+  --dt-secondary: #f5f2ea;
+  --dt-border: #e6decc;
+}
+.svg-stage svg text,
+.modal-body svg text {
+  font-family: "IBM Plex Sans", "Noto Sans SC Subset", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  dominant-baseline: central;
+}
+.svg-stage svg text.t,
+.svg-stage svg text.th,
+.modal-body svg text.t,
+.modal-body svg text.th {
+  font-size: 14px;
+  fill: var(--dt-fg);
+}
+.svg-stage svg text.th,
+.modal-body svg text.th {
+  font-weight: 500;
+}
+.svg-stage svg text.ts,
+.modal-body svg text.ts {
+  font-size: 12px;
+  fill: var(--dt-muted-fg);
+}
+.svg-stage svg .box,
+.modal-body svg .box {
+  fill: var(--dt-secondary);
+  stroke: var(--dt-border);
+  stroke-width: 0.5;
+}
+.svg-stage svg .arr,
+.modal-body svg .arr {
+  stroke: var(--dt-muted-fg);
+  stroke-width: 1.5;
+  fill: none;
+}
+.svg-stage svg .leader,
+.modal-body svg .leader {
+  stroke: var(--dt-muted-fg);
+  stroke-width: 0.5;
+  stroke-dasharray: 3 3;
+  fill: none;
+}
+.svg-stage svg .node,
+.svg-stage svg [data-prompt],
+.modal-body svg .node,
+.modal-body svg [data-prompt] {
+  cursor: pointer;
+}
+.svg-stage svg .node,
+.modal-body svg .node {
+  transition: opacity 0.15s ease;
+}
+.svg-stage svg .node:hover,
+.svg-stage svg [data-prompt]:hover,
+.modal-body svg .node:hover,
+.modal-body svg [data-prompt]:hover {
+  opacity: 0.82;
+}
+.svg-stage svg .c-gray, .modal-body svg .c-gray { --fill: #f1efe8; --stroke: #5f5e5a; --text: #2c2c2a; }
+.svg-stage svg .c-blue, .modal-body svg .c-blue { --fill: #e6f1fb; --stroke: #185fa5; --text: #0c447c; }
+.svg-stage svg .c-teal, .modal-body svg .c-teal { --fill: #e1f5ee; --stroke: #0f6e56; --text: #085041; }
+.svg-stage svg .c-coral, .modal-body svg .c-coral { --fill: #faece7; --stroke: #993c1d; --text: #712b13; }
+.svg-stage svg .c-pink, .modal-body svg .c-pink { --fill: #fbeaf0; --stroke: #993556; --text: #72243e; }
+.svg-stage svg .c-purple, .modal-body svg .c-purple { --fill: #eeedfe; --stroke: #534ab7; --text: #3c3489; }
+.svg-stage svg .c-green, .modal-body svg .c-green { --fill: #eaf3de; --stroke: #3b6d11; --text: #27500a; }
+.svg-stage svg .c-amber, .modal-body svg .c-amber { --fill: #faeeda; --stroke: #854f0b; --text: #633806; }
+.svg-stage svg .c-red, .modal-body svg .c-red { --fill: #fcebeb; --stroke: #a32d2d; --text: #791f1f; }
+
+.svg-stage svg :is(.c-gray,.c-blue,.c-teal,.c-coral,.c-pink,.c-purple,.c-green,.c-amber,.c-red) > :is(rect,circle,ellipse,polygon),
+.svg-stage svg :is(rect,circle,ellipse,polygon):is(.c-gray,.c-blue,.c-teal,.c-coral,.c-pink,.c-purple,.c-green,.c-amber,.c-red),
+.modal-body svg :is(.c-gray,.c-blue,.c-teal,.c-coral,.c-pink,.c-purple,.c-green,.c-amber,.c-red) > :is(rect,circle,ellipse,polygon),
+.modal-body svg :is(rect,circle,ellipse,polygon):is(.c-gray,.c-blue,.c-teal,.c-coral,.c-pink,.c-purple,.c-green,.c-amber,.c-red) {
+  fill: var(--fill);
+  stroke: var(--stroke);
+}
+.svg-stage svg :is(.c-gray,.c-blue,.c-teal,.c-coral,.c-pink,.c-purple,.c-green,.c-amber,.c-red) text,
+.modal-body svg :is(.c-gray,.c-blue,.c-teal,.c-coral,.c-pink,.c-purple,.c-green,.c-amber,.c-red) text {
+  fill: var(--text);
+}
+
+/* 补充：颜色组内未指定描边的线条、折线，以及 fill="none" 的曲线路径，按所在颜色组描边，避免曲线和尺寸线丢失 */
+.svg-stage svg :is(.c-gray,.c-blue,.c-teal,.c-coral,.c-pink,.c-purple,.c-green,.c-amber,.c-red) :is(line,polyline):not([stroke]):not(.arr):not(.leader),
+.modal-body svg :is(.c-gray,.c-blue,.c-teal,.c-coral,.c-pink,.c-purple,.c-green,.c-amber,.c-red) :is(line,polyline):not([stroke]):not(.arr):not(.leader),
+.svg-stage svg :is(line,polyline):is(.c-gray,.c-blue,.c-teal,.c-coral,.c-pink,.c-purple,.c-green,.c-amber,.c-red):not([stroke]):not(.arr):not(.leader),
+.modal-body svg :is(line,polyline):is(.c-gray,.c-blue,.c-teal,.c-coral,.c-pink,.c-purple,.c-green,.c-amber,.c-red):not([stroke]):not(.arr):not(.leader) {
+  stroke: var(--stroke);
+}
+.svg-stage svg :is(.c-gray,.c-blue,.c-teal,.c-coral,.c-pink,.c-purple,.c-green,.c-amber,.c-red) path[fill="none"]:not([stroke]):not(.arr):not(.leader),
+.modal-body svg :is(.c-gray,.c-blue,.c-teal,.c-coral,.c-pink,.c-purple,.c-green,.c-amber,.c-red) path[fill="none"]:not([stroke]):not(.arr):not(.leader),
+.svg-stage svg path[fill="none"]:is(.c-gray,.c-blue,.c-teal,.c-coral,.c-pink,.c-purple,.c-green,.c-amber,.c-red):not([stroke]):not(.arr):not(.leader),
+.modal-body svg path[fill="none"]:is(.c-gray,.c-blue,.c-teal,.c-coral,.c-pink,.c-purple,.c-green,.c-amber,.c-red):not([stroke]):not(.arr):not(.leader) {
+  stroke: var(--stroke);
+}
+/* 补充：颜色组内没有 fill 属性的 path 形状（如带的截面），按所在颜色组填充并描边，避免默认黑色 */
+.svg-stage svg :is(.c-gray,.c-blue,.c-teal,.c-coral,.c-pink,.c-purple,.c-green,.c-amber,.c-red) path:not([fill]):not([stroke]):not([class]),
+.modal-body svg :is(.c-gray,.c-blue,.c-teal,.c-coral,.c-pink,.c-purple,.c-green,.c-amber,.c-red) path:not([fill]):not([stroke]):not([class]) {
+  fill: var(--fill);
+  stroke: var(--stroke);
+}
+/* 补充：不在颜色组内、也未指定描边的 line（如尺寸线），用深灰描边显示 */
+.svg-stage svg :is(line,polyline):not([stroke]):not([class]),
+.modal-body svg :is(line,polyline):not([stroke]):not([class]) {
+  stroke: #5f5e5a;
+}
