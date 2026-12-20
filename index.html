@@ -881,6 +881,9 @@
             .spec-cell { padding: 12px 12px 14px; }
             .spec-num { font-size: 1.9rem; }
         }
+    
+        /* 首页「07 链接」一次最多展示 5 个项目，其余从链接页查看 */
+        #links .bom > .bom-row:nth-of-type(n+6) { display: none; }
     </style>
 </head>
 <body>
@@ -1537,6 +1540,13 @@
                             <span class="bom-no">003</span>
                             <span>
                                 <strong>数控圆柱磨床模拟器</strong>
+                            </span>
+                            <span class="bom-open">打开</span>
+                        </a>
+                        <a class="bom-row" href="/mech-3d-lab/" target="_blank" rel="noopener">
+                            <span class="bom-no">004</span>
+                            <span>
+                                <strong>机械系统交互式 3D 学习平台</strong>
                             </span>
                             <span class="bom-open">打开</span>
                         </a>
