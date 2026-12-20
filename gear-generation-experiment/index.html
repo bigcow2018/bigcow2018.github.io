@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>齿轮范成实验 · 任瑞</title>
+  <meta name="description" content="齿轮范成实验动画：演示 CQF-B 齿轮范成仪，用动画观察渐开线齿廓的范成过程、变位与根切。">
+  <link rel="canonical" href="https://bigcow2018.github.io/gear-generation-experiment/">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon.png" type="image/png">
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0d0f12;
+      color: #e8e6df;
+      font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    main { width: min(1080px, calc(100% - 32px)); margin: 0 auto; padding: 36px 0 56px; }
+    a { color: #d8c58a; }
+    .back { font-size: .95rem; text-decoration: none; }
+    h1 { margin: 18px 0 8px; font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: .06em; }
+    .lead { margin: 0 0 24px; color: #b7b3a8; line-height: 1.7; }
+    video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border: 1px solid #34383f;
+      border-radius: 8px;
+    }
+    .notes { margin-top: 28px; line-height: 1.8; color: #d2cfc6; }
+    .notes h2 { font-size: 1.15rem; margin: 0 0 8px; }
+    .notes ol { padding-left: 1.4em; margin: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="/#links">← 返回个人主页 · 07 链接</a>
+    <h1>齿轮范成实验</h1>
+    <p class="lead">演示 CQF-B 齿轮范成仪，用动画观察渐开线齿廓的范成原理实验。视频时长 7 分 45 秒。</p>
+    <video controls preload="metadata" poster="poster.png" playsinline>
+      <source src="gear-generation-experiment.mp4" type="video/mp4">
+      你的浏览器不支持播放此视频。<a href="gear-generation-experiment.mp4">下载视频</a>
+    </video>
+    <section class="notes">
+      <h2>动画内容</h2>
+      <ol>
+        <li>实验装置：机架、圆盘（轮坯）、压板、滑板和齿条刀。</li>
+        <li>齿条刀移动时，各瞬时位置的刃廓包络出渐开线齿廓和齿根过渡曲线。</li>
+        <li>比较 m = 20 mm、z = 8 的标准齿廓（x = 0）、正变位齿廓（x = +0.5，移距 +10 mm）和负变位齿廓（x = −0.5，移距 −10 mm），并观察根切。</li>
+        <li>比较 m₁ = 20 mm、z₁ = 8 与 m₂ = 8 mm、z₂ = 20 两种标准渐开线齿廓。</li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>
