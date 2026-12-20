@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>机械系统交互式 3D 学习平台 · DWG LAB-3D</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23184272'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23efe8d6' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23f0b86e'/%3E%3C/svg%3E" />
+  <script type="module" crossorigin src="./assets/index-DQAfyXb3.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-DTJsqlu0.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-C9_cALrz.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Engineering Title Bar -->
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span class="dwg-badge">DWG LAB-3D</span>
+        <div class="brand-titles">
+          <h1>机械系统交互式 3D 学习平台</h1>
+          <span class="brand-sub">交互剖切 · 运动学仿真 · 零件拆解</span>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <span class="meta-chip" id="top-mech-code">DWG M-01</span>
+        <span class="meta-chip meta-chip-accent" id="top-mech-name">V8 发动机</span>
+        <span class="meta-chip" id="top-part-count">6 个可检视总成</span>
+      </div>
+    </header>
+
+    <!-- Main 3-Column Engineering Workspace -->
+    <div class="workspace">
+      <!-- Left: 8 Mechanical Systems List -->
+      <aside class="sidebar-left" aria-label="机械系统目录">
+        <div class="panel-header">
+          <span class="panel-tag">CATALOG · 08</span>
+          <h2>机械系统目录</h2>
+        </div>
+        <nav class="mech-list" id="mech-list"></nav>
+        <div class="sidebar-tip">
+          <div class="tip-title">操作提示</div>
+          <ul>
+            <li>左键拖拽：旋转视角</li>
+            <li>滚轮缩放 / 右键拖拽：平移</li>
+            <li>点击模型零件：高亮并查看说明</li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Center: 3D Interactive Viewport -->
+      <main class="viewport-col">
+        <div class="viewport-frame" id="viewport-container">
+          <!-- Top-left Blueprint Stamp -->
+          <div class="viewport-stamp">
+            <span class="stamp-code" id="stamp-code">DWG M-01</span>
+            <span class="stamp-title" id="stamp-title">V8 发动机</span>
+            <span class="stamp-en" id="stamp-en">V8 Cross-Plane Engine</span>
+          </div>
+
+          <!-- Top-right Selected Part Callout (hidden until a part is selected) -->
+          <div class="part-callout hidden" id="part-callout" role="status" aria-live="polite">
+            <div class="callout-head">
+              <span class="callout-role" id="callout-role">零件角色</span>
+              <button type="button" class="callout-close" id="btn-clear-part" title="取消选中" aria-label="取消选中">×</button>
+            </div>
+            <div class="callout-name" id="callout-name">零件名称</div>
+            <p class="callout-desc" id="callout-desc"></p>
+            <div class="callout-mat" id="callout-mat"></div>
+          </div>
+
+          <!-- Bottom Compact Controls Dock -->
+          <div class="controls-dock" role="toolbar" aria-label="3D 仿真控制栏">
+            <div class="dock-row">
+              <button type="button" class="ctrl-btn ctrl-primary" id="btn-play" aria-pressed="true">
+                <span class="btn-dot"></span>
+                <span id="btn-play-label">暂停</span>
+              </button>
+
+              <label class="ctrl-slider" for="slider-speed">
+                <span class="slider-lbl">速度 <strong id="speed-val">1.0×</strong></span>
+                <input id="slider-speed" type="range" min="0.2" max="3.0" step="0.1" value="1.0" />
+              </label>
+
+              <button type="button" class="ctrl-btn" id="btn-explode" aria-pressed="false">爆炸视图</button>
+
+              <label class="ctrl-slider ctrl-slider-compact" for="slider-explode">
+                <span class="slider-lbl">拆解 <strong id="explode-val">0%</strong></span>
+                <input id="slider-explode" type="range" min="0" max="100" step="1" value="0" />
+              </label>
+
+              <button type="button" class="ctrl-btn" id="btn-wireframe" aria-pressed="false">线框</button>
+              <button type="button" class="ctrl-btn" id="btn-autorotate" aria-pressed="false">自转</button>
+              <button type="button" class="ctrl-btn" id="btn-reset">复位视角</button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Right (or Bottom on Mobile): Engineering Info Panel -->
+      <aside class="sidebar-right" aria-label="机械原理与参数面板">
+        <div class="info-hero">
+          <div class="info-hero-top">
+            <span class="info-cat" id="info-cat">内燃动力</span>
+            <span class="info-code" id="info-code">DWG M-01</span>
+          </div>
+          <h2 id="info-title">V8 发动机</h2>
+          <p class="info-summary" id="info-summary"></p>
+        </div>
+
+        <div class="info-tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="principle" role="tab" aria-selected="true">工作原理</button>
+          <button type="button" class="tab-btn" data-tab="parts" role="tab" aria-selected="false">主要零件</button>
+          <button type="button" class="tab-btn" data-tab="params" role="tab" aria-selected="false">核心参数</button>
+        </div>
+
+        <div class="info-body">
+          <section class="tab-pane active" id="pane-principle"></section>
+          <section class="tab-pane" id="pane-parts"></section>
+          <section class="tab-pane" id="pane-params"></section>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+</body>
+</html>
