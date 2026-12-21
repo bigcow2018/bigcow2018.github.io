@@ -328,7 +328,7 @@
         "</div>" +
         (p.description ? '<p class="interactive-desc">' + escapeHtml(p.description) + "</p>" : "") +
         '<div class="interactive-frame-wrap">' +
-          '<iframe class="interactive-iframe" data-iframe-idx="' + idx + '" sandbox="allow-scripts" loading="lazy" title="交互式工程仿真"></iframe>' +
+          '<iframe class="interactive-iframe" data-iframe-idx="' + idx + '" sandbox="allow-scripts" title="交互式工程仿真"></iframe>' +
         "</div>" +
       "</section>"
     );
